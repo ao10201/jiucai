@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>天天割萌萌韭菜 🥬</title>
+<style>
+  :root{
+    --bg:#fffdf6;--panel:#fff;--accent:#39d353;--accent2:#2bb673;--muted:#6b6b6b
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family: 'PingFang SC','Helvetica Neue',Arial, sans-serif;background:linear-gradient(180deg,#f8fff7 0,#eefef0 100%);display:flex;align-items:center;justify-content:center;padding:18px}
+  .wrap{width:100%;max-width:560px}
+  .card{background:var(--panel);border-radius:18px;padding:14px;box-shadow:0 12px 30px rgba(30,120,60,0.08)}
+  h1{margin:0;font-size:20px;color:#167a3b;text-align:center}
+  .sub{font-size:13px;color:var(--muted);text-align:center;margin-top:6px}
+  .stage{display:flex;justify-content:center;padding:18px}
+  .chive-wrap{position:relative;width:280px;height:320px}
+  /* cute svg chive */
+  .chive-svg{width:64%;height:auto;display:block;margin:6px auto}
+  .face-anim .eye{animation:blink 4000ms infinite}
+  @keyframes blink{0%,92%{height:12px}95%{height:3px}98%{height:12px}100%{height:12px}}
+  .hp{width:88%;height:14px;background:#fff;border-radius:12px;margin:6px auto;padding:2px;box-shadow:inset 0 0 0 1px rgba(0,0,0,0.03)}
+  .hp-inner{height:100%;background:linear-gradient(90deg,#aef7b9,#39d353);width:100%;border-radius:10px;transition:width 200ms}
+  .hp-text{text-align:center;color:var(--muted);font-size:13px;margin-top:8px}
+  .controls{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+  .knife{background:linear-gradient(180deg,#fff,#f7fff7);border-radius:12px;padding:10px 12px;border:1px solid rgba(0,0,0,0.04);cursor:pointer;box-shadow:0 10px 22px rgba(20,110,40,0.06)}
+  .knife.active{background:linear-gradient(90deg,#f0fff4,#eaffec);box-shadow:0 12px 28px rgba(34,170,76,0.12)}
+  .knife .name{font-weight:800;color:#157a36}
+  .knife .sub{font-size:12px;color:var(--muted)}
+  .slash{position:absolute;width:160px;height:56px;left:50%;top:86px;transform:translateX(-50%) rotate(-20deg);opacity:0;pointer-events:none;border-radius:12px;background:linear-gradient(90deg,rgba(255,255,255,0.5),rgba(255,255,255,0));box-shadow:0 12px 28px rgba(0,0,0,0.12)}
+  .slash.show{animation:slashAnim 220ms ease-out forwards}
+  @keyframes slashAnim{0%{opacity:1;transform:translateX(-50%) rotate(-20deg) translateY(-8px)}100%{opacity:0;transform:translateX(-50%) rotate(-20deg) translateY(12px)}}
+  .overlay{position:absolute;inset:0;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,0.98),rgba(255,255,255,0.96));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px;opacity:0;pointer-events:none;transition:opacity 220ms}
+  .overlay.show{opacity:1;pointer-events:auto}
+  .countdown{font-weight:900;color:var(--accent);font-size:18px}
+  .progress{width:78%;height:12px;background:#fff;border-radius:8px;overflow:hidden}
+  .bar{height:100%;background:linear-gradient(90deg,#b8f0c6,#39d353);width:0%}
+  .sprout{width:12px;height:12px;background:linear-gradient(90deg,#9bf59a,#34c759);border-radius:50%;opacity:0;transform:translateY(8px);transition:all 300ms}
+  .sprout.show{opacity:1;transform:translateY(0)}
+  .hint{font-size:13px;color:var(--muted);text-align:center;margin-top:10px}
+  /* modal */
+  .modal{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(10,20,10,0.36);display:flex;align-items:center;justify-content:center;z-index:999}
+  .modal .box{background:linear-gradient(180deg,#fff,#f8fff8);padding:16px;border-radius:14px;max-width:460px;width:92%;text-align:center;box-shadow:0 20px 50px rgba(13,110,53,0.12)}
+  .modal h2{margin:0;color:#177a3b}
+  .modal p{color:var(--muted);font-size:14px;margin-top:10px}
+  .modal button{margin-top:12px;padding:10px 14px;border-radius:12px;border:0;background:var(--accent);color:#fff;cursor:pointer}
+  /* cute floating petals */
+  .petal{position:absolute;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff5f8,#ffb6c1);opacity:0.9;transform:translateY(-10px);animation:petal 5000ms linear infinite}
+  .petal.p1{left:12%;top:8%;animation-delay:0s}
+  .petal.p2{left:78%;top:16%;animation-delay:1s}
+  .petal.p3{left:46%;top:4%;animation-delay:2s}
+  @keyframes petal{0%{transform:translateY(-6px) rotate(0) scale(1);opacity:0.95}50%{transform:translateY(6px) rotate(30deg) scale(0.9);opacity:0.7}100%{transform:translateY(-6px) rotate(0) scale(1);opacity:0.95}}
+  @media (max-width:420px){.chive-wrap{width:220px;height:260px}.chive-svg{width:72%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>天天割萌萌韭菜 🥬</h1>
+    <div class="sub">选择刀具，按住或连点即可连续切割。更可爱，更治愈~</div>
+
+    <div class="stage">
+      <div class="chive-wrap" id="chiveWrap">
+        <div class="petal p1"></div>
+        <div class="petal p2"></div>
+        <div class="petal p3"></div>
+
+        <div class="slash" id="slash"></div>
+
+        <!-- cute SVG chive -->
+        <svg class="chive-svg face-anim" id="chiveSvg" viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- body -->
+          <defs>
+            <linearGradient id="g1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8ff08a"/><stop offset="1" stop-color="#2fb34a"/></linearGradient>
+            <linearGradient id="g2" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#aef7b9"/><stop offset="1" stop-color="#39d353"/></linearGradient>
+          </defs>
+          <g transform="translate(20,0)">
+            <ellipse cx="80" cy="170" rx="70" ry="70" fill="url(#g1)" />
+            <rect id="faceRect" x="20" y="80" rx="36" ry="36" width="120" height="160" fill="url(#g1)" stroke="#2aa24a" stroke-opacity="0.08"/>
+            <!-- eyes -->
+            <g id="eyes" transform="translate(30,120)">
+              <ellipse class="eye" id="eyeL" cx="16" cy="6" rx="12" ry="6" fill="#06280f" />
+              <ellipse class="eye" id="eyeR" cx="82" cy="6" rx="12" ry="6" fill="#06280f" />
+              <circle cx="22" cy="2" r="3" fill="#fff" opacity="0.9"/>
+              <circle cx="88" cy="2" r="3" fill="#fff" opacity="0.9"/>
+            </g>
+            <!-- blush -->
+            <ellipse cx="50" cy="150" rx="12" ry="6" fill="#ffb3c9" opacity="0.95"/>
+            <ellipse cx="110" cy="150" rx="12" ry="6" fill="#ffb3c9" opacity="0.95"/>
+            <!-- mouth -->
+            <path id="mouth" d="M60 170 q20 22 40 0" fill="none" stroke="#0b5" stroke-width="4" stroke-linecap="round"/>
+            <!-- leaf top -->
+            <path d="M40 50 q40 -40 80 0" fill="url(#g2)" stroke="#2aa24a" stroke-width="1" opacity="0.95"/>
+          </g>
+        </svg>
+
+        <div class="hp"><div class="hp-inner" id="hpInner"></div></div>
+        <div class="hp-text" id="hpText">韭菜生命：100 / 100</div>
+
+        <div class="overlay" id="overlay">
+          <div class="countdown" id="cdText">重生：15s</div>
+          <div class="progress"><div class="bar" id="bar"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls" id="controls">
+      <button class="knife active" data-name="小刀" data-dmg="6" data-cd="80">
+        <span class="name">小刀</span><span class="sub">伤害6 · 攻速快</span>
+      </button>
+      <button class="knife" data-name="菜刀" data-dmg="14" data-cd="200">
+        <span class="name">菜刀</span><span class="sub">伤害14 · 平衡</span>
+      </button>
+      <button class="knife" data-name="砍刀" data-dmg="30" data-cd="380">
+        <span class="name">砍刀</span><span class="sub">伤害30 · 攻速慢</span>
+      </button>
+    </div>
+
+    <div style="text-align:center;margin-top:12px"><small class="hint">提示：长按或连点可连续切割，切完会在约 15 秒后重新长出来。欢迎分享到朋友～</small></div>
+  </div>
+</div>
+
+<!-- instruction modal (shows on first open) -->
+<div class="modal" id="modal">
+  <div class="box">
+    <h2>怎么玩？可爱韭菜使用说明 🥬</h2>
+    <p>选择喜欢的刀具（小刀 / 菜刀 / 砍刀），然后长按或快速连点屏幕上的可爱韭菜，就能把它割掉～</p>
+    <p style="text-align:left;color:var(--muted)"><strong>小贴士：</strong><br>• 小刀攻速快，适合连续点；菜刀稳定；砍刀一刀伤害高但慢。<br>• 韭菜会做出可爱的反���（哭、方头、害羞），被割光后会在 15 秒左右重新长出来。</p>
+    <button id="agreeBtn">我知道啦，开始割韭菜！</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  const maxHP = 100; let hp = maxHP; let alive = true; let lastAttack = 0; let atkInterval = null; let regenTimer = null; const regenSec = 15;
+  const chiveWrap = document.getElementById('chiveWrap');
+  const hpInner = document.getElementById('hpInner');
+  const hpText = document.getElementById('hpText');
+  const slash = document.getElementById('slash');
+  const overlay = document.getElementById('overlay');
+  const cdText = document.getElementById('cdText');
+  const bar = document.getElementById('bar');
+  const modal = document.getElementById('modal');
+  const agreeBtn = document.getElementById('agreeBtn');
+  const controls = document.getElementById('controls');
+  const chiveSvg = document.getElementById('chiveSvg');
+  const mouth = document.getElementById('mouth');
+  const eyeL = document.getElementById('eyeL');
+  const eyeR = document.getElementById('eyeR');
+
+  // init
+  hpInner.style.width = '100%'; hpText.textContent = `韭菜生命：${hp} / ${maxHP}`;
+
+  // knife select
+  controls.addEventListener('click', e => {
+    const btn = e.target.closest('.knife'); if(!btn) return;
+    document.querySelectorAll('.knife').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+
+  function getKnife(){ return document.querySelector('.knife.active'); }
+
+  function showSlash(){ slash.classList.remove('show'); void slash.offsetWidth; slash.classList.add('show'); }
+
+  function tinyCry(){
+    // mouth change + eyes small animation
+    mouth.setAttribute('d','M60 170 q20 -8 40 0'); // sad curve
+    eyeL.setAttribute('rx',6); eyeL.setAttribute('ry',3); eyeR.setAttribute('rx',6); eyeR.setAttribute('ry',3);
+    setTimeout(()=>{ mouth.setAttribute('d','M60 170 q20 22 40 0'); eyeL.setAttribute('rx',12); eyeL.setAttribute('ry',6); eyeR.setAttribute('rx',12); eyeR.setAttribute('ry',6); }, 420);
+  }
+
+  function attackOnce(){ if(!alive) return; const now=Date.now(); const k=getKnife(); const cd=Number(k.dataset.cd)||160; if(now - lastAttack < cd) return; lastAttack = now; const dmg = Number(k.dataset.dmg)||8; showSlash(); // hurt face
+    chiveWrap.classList.add('hurt'); setTimeout(()=> chiveWrap.classList.remove('hurt'), 360);
+    tinyCry(); // small tear element
+    const t = document.createElement('div'); t.style.position='absolute'; t.style.width='10px'; t.style.height='14px'; t.style.borderRadius='8px'; t.style.background='linear-gradient(180deg,#a6e3ff,#4fb3ff)'; t.style.left=(45 + Math.random()*20)+'%'; t.style.top='120px'; chiveWrap.appendChild(t); setTimeout(()=> t.remove(),700);
+    hp = Math.max(0, hp - dmg); refreshHP(); if(hp<=0) onKilled(); }
+
+  function startAutoAttack(){ if(atkInterval) return; attackOnce(); atkInterval = setInterval(()=> attackOnce(), Math.max(80, Number(getKnife().dataset.cd)||160)); }
+  function stopAutoAttack(){ if(atkInterval){ clearInterval(atkInterval); atkInterval=null; } }
+
+  // events
+  chiveWrap.addEventListener('mousedown', e=>{ e.preventDefault(); startAutoAttack(); });
+  document.addEventListener('mouseup', e=> stopAutoAttack());
+  chiveWrap.addEventListener('touchstart', e=>{ e.preventDefault(); startAutoAttack(); },{passive:false});
+  document.addEventListener('touchend', e=> stopAutoAttack());
+  chiveWrap.addEventListener('click', e=>{ if(e.target.closest('.knife')) return; attackOnce(); });
+
+  function refreshHP(){ const pct = Math.round(hp/maxHP*100); hpInner.style.width = pct + '%'; hpText.textContent = `韭菜生命：${hp} / ${maxHP}`; }
+
+  function onKilled(){ alive=false; chiveWrap.classList.add('dead'); // show sprouts
+    const sprouts = chiveWrap.querySelectorAll('.sprout'); sprouts.forEach((s,i)=> setTimeout(()=> s.classList.add('show'), 120 + i*120)); overlay.classList.add('show'); // countdown
+    let elapsed=0; bar.style.width='0%'; cdText.textContent = `重生：${regenSec}s`;
+    regenTimer = setInterval(()=>{ elapsed++; bar.style.width = ((elapsed/regenSec)*100)+'%'; cdText.textContent = `重生：${Math.max(0,regenSec-elapsed)}s`; if(elapsed>=regenSec){ clearInterval(regenTimer); regen(); } },1000); }
+
+  function regen(){ hp = maxHP; alive=true; chiveWrap.classList.remove('dead'); overlay.classList.remove('show'); const sprouts = chiveWrap.querySelectorAll('.sprout'); sprouts.forEach(s=> s.classList.remove('show')); refreshHP(); chiveWrap.style.transform='translateY(6px) scaleY(0.86)'; setTimeout(()=> chiveWrap.style.transform='',220); }
+
+  // modal
+  agreeBtn.addEventListener('click', ()=>{ modal.style.display='none'; });
+  modal.addEventListener('click', e=>{ if(e.target===modal) modal.style.display='none'; });
+  window.addEventListener('load', ()=>{ modal.style.display='flex'; });
+
+  // prevent selection
+  ['dragstart','selectstart'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault()));
+
+})();
+</script>
+</body>
+</html>
